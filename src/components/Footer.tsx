@@ -1,0 +1,63 @@
+import Link from "next/link";
+import { Mark } from "./Mark";
+import { Container } from "./ui";
+import { Lattice } from "./Lattice";
+import { site, whatsappLink } from "@/lib/site";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about-us", label: "About Us" },
+  { href: "/quran-courses", label: "Quran Courses" },
+  { href: "/contact-us", label: "Contact" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-and-conditions", label: "Terms and Conditions" },
+];
+
+export function Footer() {
+  const wa = whatsappLink();
+  return (
+    <footer className="relative overflow-hidden bg-forest text-ivory/85">
+      <Lattice className="opacity-[0.06]" />
+      <Container className="relative grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <div className="flex items-center gap-3 text-gold">
+            <Mark className="h-9 w-9" />
+            <p className="font-serif text-2xl text-ivory">{site.name}</p>
+          </div>
+          <p className="mt-4 max-w-sm">{site.tagline}</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-gold">Explore</h2>
+          <ul className="space-y-2.5">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-gold">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-gold">Contact</h2>
+          <ul className="space-y-2.5">
+            <li>{site.domain}</li>
+            {site.phone && (
+              <li><a className="hover:text-gold" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
+            )}
+            {site.email && (
+              <li><a className="hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a></li>
+            )}
+            {wa && (
+              <li><a className="hover:text-gold" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
+            )}
+            {site.social.map((s) => (
+              <li key={s}><a className="hover:text-gold" href={s} rel="noopener noreferrer me" target="_blank">{new URL(s).hostname.replace("www.", "")}</a></li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+      <div className="relative border-t border-gold/20 py-5 text-center text-sm text-ivory/60">
+        &copy; {new Date(site.updated).getUTCFullYear()} {site.name}. All rights reserved.
+      </div>
+    </footer>
+  );
+}
