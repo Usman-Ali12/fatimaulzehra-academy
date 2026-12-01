@@ -20,6 +20,7 @@ type Site = {
   social: string[];
   freeTrial: boolean;
   enquiryDelivery: "whatsapp" | "email";
+  platforms: string[];
   updated: string;
 };
 
@@ -48,6 +49,9 @@ export const site: Site = {
   // Where contact-form enquiries go. "whatsapp": the form opens WhatsApp with the details pre-filled.
   // "email": the form emails the academy (needs RESEND_API_KEY and ENQUIRY_TO_EMAIL), falling back to WhatsApp.
   enquiryDelivery: "whatsapp",
+
+  // CONFIRM: video platforms the academy really uses for live lessons.
+  platforms: ["Zoom", "Skype", "Microsoft Teams"],
 
   // Bump when content changes materially. Drives sitemap lastModified.
   updated: "2026-11-15",

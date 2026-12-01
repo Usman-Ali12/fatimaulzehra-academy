@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Lattice } from "@/components/Lattice";
@@ -12,7 +13,9 @@ import { courses } from "@/lib/courses";
 import { faqs } from "@/lib/faqs";
 import { courseAlt, findImage } from "@/lib/images";
 import { faqSchema, pageMetadata } from "@/lib/seo";
-import { cta, site } from "@/lib/site";
+import { ResourceIcon } from "@/components/ResourceIcon";
+import { resources } from "@/lib/resources";
+import { cta, site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Online Quran Classes USA for Kids & Adults | Fatima Ul Zehra",
@@ -27,6 +30,7 @@ const facts = [
   { label: "Courses", text: "Qaida, Nazra, Tajweed, Hifz" },
   { label: "Where", text: "From home, across the USA" },
   { label: "Schedule", text: "Agreed with the academy" },
+  ...(site.platforms.length ? [{ label: "Platforms", text: site.platforms.join(", ") }] : []),
 ];
 
 const benefits = [
@@ -164,6 +168,42 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* Learn more circles */}
+      <section className="bg-ivory py-20 md:py-24">
+        <Container>
+          <Heading eyebrow="LEARN AND EXPLORE" className="mx-auto text-center">
+            More to Learn, <em className="text-gold-dark">Step by Step</em>
+          </Heading>
+          <ul className="mx-auto flex max-w-[70rem] flex-wrap justify-center gap-x-6 gap-y-10">
+            {resources.map((r) => {
+              const href = whatsappLink(`Assalamu Alaikum, I would like to know about ${r.topic} at Fatima Ul Zehra Quran Academy.`) ?? "/contact-us#enquiry";
+              const external = href.startsWith("http");
+              return (
+                <li key={r.label} className="w-28 text-center sm:w-32">
+                  <a
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group block"
+                  >
+                    <span className="relative mx-auto block h-24 w-24 overflow-hidden rounded-full border-2 border-emerald-deep bg-emerald-deep transition-transform duration-300 group-hover:scale-105 sm:h-28 sm:w-28">
+                      {findImage(`resources/${r.icon}`) ? (
+                        <Image src={findImage(`resources/${r.icon}`)!} alt={r.alt} fill sizes="112px" className="object-cover" />
+                      ) : (
+                        <span className="grid h-full w-full place-items-center">
+                          <ResourceIcon name={r.icon} className="h-12 w-12 text-gold sm:h-14 sm:w-14" />
+                        </span>
+                      )}
+                    </span>
+                    <span className="mt-3 block font-semibold text-emerald-deep">{r.label}</span>
+                    {external && <span className="sr-only"> (opens WhatsApp in a new tab)</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 

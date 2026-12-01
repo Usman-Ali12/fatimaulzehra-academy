@@ -45,7 +45,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What equipment do I need for online Quran lessons?",
-    a: "A computer, tablet or phone with a camera and microphone, a stable internet connection, and a quiet place to read aloud. Headphones help. The academy will tell you which Qaida or copy of the Quran to have ready.",
+    a: `A computer, tablet or phone with a camera and microphone, a stable internet connection, and a quiet place to read aloud. Headphones help.${site.platforms.length ? ` Live lessons run on platforms such as ${site.platforms.join(", ")}, and the academy will confirm which one to use.` : ""} The academy will tell you which Qaida or copy of the Quran to have ready.`,
   },
   {
     q: "Can I choose a convenient class schedule?",
