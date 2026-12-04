@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Mark } from "./Mark";
 import { Button } from "./ui";
-import { cta, nav, site } from "@/lib/site";
+import { cta, nav, site, whatsappLink } from "@/lib/site";
+import { courses } from "@/lib/courses";
 
 export function Header() {
   const pathname = usePathname();
@@ -25,6 +26,22 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-emerald-deep/10 bg-ivory/95 backdrop-blur">
       <a href="#main" className="skip">Skip to content</a>
+      <div className="hidden bg-forest text-[0.82rem] text-ivory/85 md:block">
+        <div className="mx-auto flex h-9 w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8">
+          <div className="flex items-center gap-5">
+            {site.phone && (
+              <a className="hover:text-gold" href={`tel:${site.phone.replace(/\s/g, "")}`}>Call {site.phone}</a>
+            )}
+            {site.email && <a className="hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a>}
+          </div>
+          <div className="flex items-center gap-5">
+            {whatsappLink() && (
+              <a className="hover:text-gold" href={whatsappLink()!} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            )}
+            <Link href="/contact-us#enquiry" className="font-semibold text-gold hover:text-ivory">{cta.trial}</Link>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto flex h-[4.5rem] w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <Mark className="h-8 w-8 shrink-0 text-emerald-deep" />
@@ -38,18 +55,39 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={pathname === n.href ? "page" : undefined}
-              className={`text-[0.92rem] font-medium transition-colors hover:text-emerald-deep ${
-                pathname === n.href ? "text-emerald-deep underline decoration-gold decoration-2 underline-offset-[10px]" : "text-ink-soft"
-              }`}
-            >
-              {n.label}
-            </Link>
-          ))}
+          {nav.map((n) => {
+            const link = (
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={pathname === n.href ? "page" : undefined}
+                className={`text-[0.92rem] font-medium transition-colors hover:text-emerald-deep ${
+                  pathname === n.href ? "text-emerald-deep underline decoration-gold decoration-2 underline-offset-[10px]" : "text-ink-soft"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+            if (n.href !== "/quran-courses") return link;
+            return (
+              <div key={n.href} className="group relative">
+                {link}
+                <ul className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <li className="overflow-hidden rounded-xl border border-emerald-deep/10 bg-ivory py-2 shadow-lg">
+                    <ul>
+                      {courses.map((c) => (
+                        <li key={c.slug}>
+                          <Link href={c.path} className="block px-5 py-2 text-[0.92rem] text-ink-soft hover:bg-[#ebe8dc] hover:text-emerald-deep">
+                            {c.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -85,6 +123,17 @@ export function Header() {
                   >
                     {n.label}
                   </Link>
+                  {n.href === "/quran-courses" && (
+                    <ul className="mb-3 space-y-1 pl-4">
+                      {courses.map((c) => (
+                        <li key={c.slug}>
+                          <Link href={c.path} onClick={() => setOpen(false)} className="block py-1.5 text-ivory/75">
+                            {c.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

@@ -85,6 +85,7 @@ export const nav = [
   { href: "/about-us", label: "About Us" },
   { href: "/quran-courses", label: "Quran Courses" },
   { href: "/female-quran-tutors", label: "Female Quran Tutors" },
+  { href: "/fees", label: "Fees" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/contact-us", label: "Contact Us" },
 ] as const;

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -179,8 +181,9 @@ export default function Home() {
           </Heading>
           <ul className="mx-auto flex max-w-[70rem] flex-wrap justify-center gap-x-6 gap-y-10">
             {resources.map((r) => {
-              const href = whatsappLink(`Assalamu Alaikum, I would like to know about ${r.topic} at Fatima Ul Zehra Quran Academy.`) ?? "/contact-us#enquiry";
-              const external = href.startsWith("http");
+              const pdfOk = r.pdf && fs.existsSync(path.join(process.cwd(), "public", "quran", r.pdf));
+              const href = r.href ?? (pdfOk ? `/quran/${r.pdf}` : null) ?? r.page ?? whatsappLink(`Assalamu Alaikum, I would like to know about ${r.topic} at Fatima Ul Zehra Quran Academy.`) ?? "/contact-us#enquiry";
+              const external = href.startsWith("http") || href.endsWith(".pdf");
               return (
                 <li key={r.label} className="w-28 text-center sm:w-32">
                   <a

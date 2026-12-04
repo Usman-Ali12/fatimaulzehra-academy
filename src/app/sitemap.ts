@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/about-us", 0.7],
     ["/how-it-works", 0.7],
     ["/contact-us", 0.8],
+    ["/quran-learning", 0.7],
+    ["/fees", 0.7],
     ["/journal", 0.6],
     ["/privacy-policy", 0.2],
     ["/terms-and-conditions", 0.2],

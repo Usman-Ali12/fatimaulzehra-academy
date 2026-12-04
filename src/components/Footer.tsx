@@ -8,6 +8,8 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/about-us", label: "About Us" },
   { href: "/quran-courses", label: "Quran Courses" },
+  { href: "/quran-learning", label: "Read the Quran" },
+  { href: "/fees", label: "Fees" },
   { href: "/contact-us", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-and-conditions", label: "Terms and Conditions" },
