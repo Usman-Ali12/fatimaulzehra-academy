@@ -66,6 +66,14 @@ export default function QuranLearning() {
           ))}
         </ul>
       </Section>
+      <Section>
+        <p className="mx-auto max-w-3xl text-center text-sm text-ink-soft">
+          Quran text (Uthmani) from The Noble Qur&apos;an Encyclopedia (quranenc.com), via the open-source quran-json package,
+          licensed{" "}
+          <a className="underline underline-offset-4" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+          . Reproduced unchanged.
+        </p>
+      </Section>
       <CtaSection title="Learn to Read with a Teacher" text="Reading alone is a good start. A live one-to-one teacher listens, corrects your pronunciation and builds your confidence lesson by lesson." />
     </>
   );
