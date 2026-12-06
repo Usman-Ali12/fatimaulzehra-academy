@@ -110,7 +110,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-forest px-5 pb-10 pt-6 text-ivory lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 top-[4.5rem] z-40 h-[calc(100dvh-4.5rem)] overflow-y-auto bg-forest px-5 pb-10 pt-6 text-ivory lg:hidden">
           <nav aria-label="Mobile">
             <ul>
               {nav.map((n) => (
