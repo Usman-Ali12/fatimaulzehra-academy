@@ -201,7 +201,7 @@ export default function Home() {
                       )}
                     </span>
                     <span className="mt-3 block font-semibold text-emerald-deep">{r.label}</span>
-                    {external && <span className="sr-only"> (opens WhatsApp in a new tab)</span>}
+                    {external && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 </li>
               );
