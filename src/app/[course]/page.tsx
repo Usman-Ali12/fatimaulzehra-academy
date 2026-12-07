@@ -65,7 +65,7 @@ export default async function CoursePage({ params }: Props) {
               <Button href={`/contact-us?course=${c.slug}#enquiry`} variant="emerald">{cta.enquire}</Button>
               <WhatsAppButton variant="outline">{cta.whatsapp}</WhatsAppButton>
             </div>
-            <p className="mt-6 text-sm text-ink-soft">Schedule, class length and fees are confirmed by the academy when you enquire.</p>
+            <p className="mt-6 text-sm text-ink-soft">Schedule and class length are confirmed by the academy when you enquire. See the <Link href="/fees" className="underline underline-offset-4">fee plans</Link>.</p>
           </div>
         </div>
       </Section>
