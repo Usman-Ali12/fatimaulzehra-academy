@@ -12,7 +12,7 @@ export const resources: Resource[] = [
   { label: "Noorani Qaida", pdf: "noorani-qaida.pdf", page: "/noorani-qaida", icon: "qaida", alt: "Noorani Qaida book with Arabic letters", topic: "Noorani Qaida" },
   { label: "6 Kalma", pdf: "six-kalimas.pdf", icon: "kalma", alt: "Crescent and star above the number 6 for the 6 Kalma", topic: "the 6 Kalma" },
   { label: "Masnoon Duas", pdf: "masnoon-duas.pdf", icon: "duas", alt: "Open hands raised in dua", topic: "Masnoon Duas" },
-  { label: "Namaz", icon: "namaz", alt: "Man kneeling in prayer on a mosque carpet", topic: "Namaz" },
+  { label: "Namaz", href: "/namaz", icon: "namaz", alt: "Man kneeling in prayer on a mosque carpet", topic: "Namaz" },
   { label: "Tafseer", icon: "tafseer", alt: "Magnifying glass over a page of the Quran", topic: "Tafseer" },
   { label: "Islamic Questions", icon: "questions", alt: "Open Quran with handwritten study notes", topic: "Islamic questions" },
 ];

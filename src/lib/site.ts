@@ -14,6 +14,7 @@ type Site = {
   url: string;
   tagline: string;
   description: string;
+  contactName: string;
   email: string;
   phone: string;
   whatsapp: string;
@@ -34,6 +35,7 @@ export const site: Site = {
     "Learn Quran online with Fatima Ul Zehra Quran Academy. Personalized Quran classes for kids, sisters and adults in the USA, including Tajweed, Nazra and Hifz.",
 
   // Academy contact details supplied by the client (2026-11-20).
+  contactName: "Kiran Shehzadi",
   email: "hafizaduar123@gmail.com",
   // Display format of the phone number (also the WhatsApp number below).
   phone: "+92 346 3144998",

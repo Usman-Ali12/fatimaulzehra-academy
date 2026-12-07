@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import { CtaSection, PageHeader, Section } from "@/components/Sections";
+import { Container } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Learn Namaz: Colour-Coded Rakat Guide",
+  description:
+    "A colour-coded guide to the five daily prayers (Namaz): Fard, Sunnah, Witr and Nafl rakats for Fajr, Zuhr, Asr, Maghrib and Isha, from Fatima Ul Zehra Quran Academy.",
+  path: "/namaz",
+});
+
+type Kind = "fard" | "sunnah" | "witr" | "nafl";
+
+const kinds: Record<Kind, { label: string; meaning: string; chip: string; dot: string }> = {
+  fard: { label: "Fard", meaning: "Obligatory", chip: "bg-[#1f6f4a] text-white", dot: "bg-[#1f6f4a]" },
+  sunnah: { label: "Sunnah", meaning: "Practice of the Prophet ﷺ", chip: "bg-[#b8892d] text-white", dot: "bg-[#b8892d]" },
+  witr: { label: "Witr", meaning: "Necessary (Wajib), after Isha", chip: "bg-[#2a5d9f] text-white", dot: "bg-[#2a5d9f]" },
+  nafl: { label: "Nafl", meaning: "Optional extra prayer", chip: "bg-[#7a4a9a] text-white", dot: "bg-[#7a4a9a]" },
+};
+
+type Rakat = { kind: Kind; count: number };
+const prayers: { name: string; arabic: string; time: string; rakats: Rakat[] }[] = [
+  { name: "Fajr", arabic: "الفجر", time: "Dawn, before sunrise", rakats: [{ kind: "sunnah", count: 2 }, { kind: "fard", count: 2 }] },
+  { name: "Zuhr", arabic: "الظهر", time: "After midday", rakats: [{ kind: "sunnah", count: 4 }, { kind: "fard", count: 4 }, { kind: "sunnah", count: 2 }, { kind: "nafl", count: 2 }] },
+  { name: "Asr", arabic: "العصر", time: "Afternoon", rakats: [{ kind: "sunnah", count: 4 }, { kind: "fard", count: 4 }] },
+  { name: "Maghrib", arabic: "المغرب", time: "Just after sunset", rakats: [{ kind: "fard", count: 3 }, { kind: "sunnah", count: 2 }, { kind: "nafl", count: 2 }] },
+  { name: "Isha", arabic: "العشاء", time: "Night", rakats: [{ kind: "sunnah", count: 4 }, { kind: "fard", count: 4 }, { kind: "sunnah", count: 2 }, { kind: "nafl", count: 2 }, { kind: "witr", count: 3 }, { kind: "nafl", count: 2 }] },
+];
+
+const steps = [
+  { title: "Niyyah and Takbir", text: "Make the intention, then say Allahu Akbar with hands raised to the ears.", color: "#1f6f4a" },
+  { title: "Qiyam", text: "Stand and recite Thana, Surah Al-Fatiha and a surah or verses.", color: "#2a5d9f" },
+  { title: "Ruku", text: "Bow with a straight back and say Subhana Rabbiyal Azeem three times.", color: "#b8892d" },
+  { title: "Qawmah", text: "Stand upright and say Sami Allahu liman hamidah, Rabbana lakal hamd.", color: "#7a4a9a" },
+  { title: "Sujood", text: "Two prostrations, with a short sitting between them. Say Subhana Rabbiyal Ala three times in each.", color: "#b8412d" },
+  { title: "Qadah and Salam", text: "Sit for Tashahhud, Durood and Dua, then turn the head right and left saying the Salam.", color: "#0b3b38" },
+];
+
+export default function Namaz() {
+  return (
+    <>
+      <PageHeader
+        crumbs={[{ name: "Namaz", path: "/namaz" }]}
+        eyebrow="LEARN NAMAZ"
+        title="Namaz Guide, Colour-Coded"
+        lede="The five daily prayers at a glance. Every rakat has a colour, so children and new learners can see what is obligatory and what is extra."
+      />
+      <Section>
+        <Container>
+          <h2 className="font-serif text-2xl text-forest md:text-3xl">Colour key</h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(Object.keys(kinds) as Kind[]).map((k) => (
+              <li key={k} className="flex items-center gap-3 rounded-xl border border-emerald-deep/15 bg-[#ebe8dc]/60 p-4">
+                <span className={`h-5 w-5 shrink-0 rounded-full ${kinds[k].dot}`} aria-hidden="true" />
+                <span>
+                  <span className="block font-semibold text-forest">{kinds[k].label}</span>
+                  <span className="block text-sm text-ink-soft">{kinds[k].meaning}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-16 font-serif text-2xl text-forest md:text-3xl">The five daily prayers</h2>
+          <p className="mt-1 text-sm text-ink-soft">Rakats are read in order from left to right. Counts follow the Hanafi school.</p>
+          <ul className="mt-6 space-y-4">
+            {prayers.map((p) => (
+              <li key={p.name} className="rounded-xl border border-emerald-deep/15 p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="text-xl font-semibold text-forest">
+                    {p.name} <span lang="ar" dir="rtl" className="ml-2 font-normal text-gold-dark">{p.arabic}</span>
+                  </h3>
+                  <p className="text-sm text-ink-soft">{p.time}</p>
+                </div>
+                <ol className="mt-4 flex flex-wrap gap-2">
+                  {p.rakats.map((r, i) => (
+                    <li key={i} className={`rounded-lg px-3.5 py-2 text-sm font-semibold ${kinds[r.kind].chip}`}>
+                      {r.count} {kinds[r.kind].label}
+                    </li>
+                  ))}
+                </ol>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-16 font-serif text-2xl text-forest md:text-3xl">Steps inside one rakat</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="rounded-xl border border-emerald-deep/15 bg-white/50 p-5" style={{ borderTop: `6px solid ${s.color}` }}>
+                <p className="font-semibold text-forest">{i + 1}. {s.title}</p>
+                <p className="mt-1 text-ink-soft">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+      <CtaSection title="Learn Namaz with a Teacher" text="A live one-to-one teacher can guide your child or you through each step, with correct pronunciation, until the prayer feels natural." />
+    </>
+  );
+}

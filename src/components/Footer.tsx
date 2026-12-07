@@ -41,6 +41,7 @@ export function Footer() {
         <div>
           <h2 className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-gold">Contact</h2>
           <ul className="space-y-2.5">
+            {site.contactName && <li className="font-semibold text-ivory">{site.contactName}</li>}
             <li>{site.domain}</li>
             {site.phone && (
               <li><a className="hover:text-gold" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
