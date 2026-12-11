@@ -95,7 +95,7 @@ export default function Home() {
               In the Name of Allah, the Most Gracious, the Most Merciful
             </p>
             <h1 className="rise mt-7 text-[clamp(2.8rem,7vw,5.2rem)] font-extrabold leading-[1.02] text-white [font-family:var(--font-body)]" style={delay(1)}>
-              Learn Quran <br className="hidden sm:block" />with us
+              Learn Quran Online <br className="hidden sm:block" />with us
             </h1>
             <p className="rise mt-6 max-w-xl text-xl font-semibold text-ivory/95" style={delay(2)}>
               {site.name} offers one-to-one live online Quran classes for children, sisters and adults around the world.

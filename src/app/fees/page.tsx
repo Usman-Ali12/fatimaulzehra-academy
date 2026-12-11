@@ -8,7 +8,7 @@ import { cta, site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Fees for Online Quran Classes",
   description:
-    "Monthly fees for one-to-one live Quran classes at Fatima Ul Zehra Quran Academy: monthly fees in your currency for 3, 5 or 6 classes per week, with a free trial class and family discounts.",
+    "Monthly fees for one-to-one live Quran classes at Fatima Ul Zehra Quran Academy: monthly fees in your currency for 3, 5 or 6 classes a week, plus a free trial and family discounts.",
   path: "/fees",
 });
 
