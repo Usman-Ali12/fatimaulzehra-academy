@@ -8,7 +8,7 @@ export function StickyCta() {
       <Button href="/admission" variant="lime" className="flex-1 !px-3 !text-[0.9rem]">
         {cta.admission}
       </Button>
-      <Button href="/contact-us" variant="outlineLight" className="!px-5 !text-[0.9rem]">
+      <Button href="/contact-us#enquiry" variant="outlineLight" className="!px-5 !text-[0.9rem]">
         Contact
       </Button>
     </aside>

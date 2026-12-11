@@ -102,7 +102,7 @@ export default function Home() {
             </p>
             <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={delay(3)}>
               <Button href="/admission" variant="lime" className="!min-h-14 !px-9 !text-lg">{cta.admission}</Button>
-              <Button href="/contact-us" variant="outlineLight" className="!min-h-14 !px-9 !text-lg">Contact</Button>
+              <Button href="/contact-us#enquiry" variant="outlineLight" className="!min-h-14 !px-9 !text-lg">Contact</Button>
             </div>
           </div>
           <div className="rise flex lg:justify-end" style={delay(4)}>
