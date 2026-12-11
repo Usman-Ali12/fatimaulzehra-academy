@@ -99,15 +99,15 @@ export function CourseCard({ course }: { course: Course }) {
       {(() => {
         const src = findImage(`courses/${course.slug}`);
         return src ? (
-          <div className="relative aspect-[4/3] overflow-hidden bg-emerald-deep">
+          <div className="relative aspect-[16/10] overflow-hidden bg-emerald-deep">
             <Image src={src} alt={courseAlt[course.slug] ?? course.title} fill sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 100vw" style={{ objectPosition: course.slug === "quran-classes-for-kids" ? "50% 30%" : course.slug === "online-hifz-classes" ? "50% 62%" : "50% 50%" }} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-forest/70 to-transparent" aria-hidden="true" />
             <span className="absolute left-4 top-3 rounded-full bg-forest/75 px-3 py-1 font-serif text-base italic text-ivory">{course.number}</span>
           </div>
         ) : (
-          <div className="relative grid h-40 place-items-center overflow-hidden bg-emerald-deep">
-            <Lattice className="opacity-[0.09]" />
-            <p dir="rtl" lang="ar" aria-hidden="true" className="relative font-arabic text-[3.4rem] leading-[1.6] text-gold">{course.glyph}</p>
-            <span className="absolute left-5 top-4 font-serif text-lg italic text-ivory/70">{course.number}</span>
+          <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-gradient-to-br from-emerald-deep to-forest">
+            <p dir="rtl" lang="ar" aria-hidden="true" className="relative font-arabic text-[4rem] leading-[1.6] text-gold">{course.glyph}</p>
+            <span className="absolute left-4 top-3 rounded-full bg-forest/60 px-3 py-1 font-serif text-base italic text-ivory">{course.number}</span>
           </div>
         );
       })()}

@@ -56,12 +56,14 @@ export const site: Site = {
   platforms: ["Zoom", "Skype", "Microsoft Teams"],
 
   // Bump when content changes materially. Drives sitemap lastModified.
-  updated: "2026-11-15",
+  updated: "2026-12-11",
 };
 
 export const cta = {
   /** Header and sticky bar. */
   trial: site.freeTrial ? "Book a Free Trial Class" : "Enquire About Classes",
+  /** Admission buttons. */
+  admission: "Get Admission",
   /** Hero and section buttons. */
   trialLong: site.freeTrial ? "Book Your Free Trial Class" : "Enquire About Quran Classes",
   courses: "Explore Quran Courses",
@@ -89,5 +91,6 @@ export const nav = [
   { href: "/female-quran-tutors", label: "Female Quran Tutors" },
   { href: "/fees", label: "Fees" },
   { href: "/how-it-works", label: "How It Works" },
+  { href: "/admission", label: "Admission" },
   { href: "/contact-us", label: "Contact Us" },
 ] as const;

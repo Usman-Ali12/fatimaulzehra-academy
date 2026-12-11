@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { Lattice } from "@/components/Lattice";
 import { Mark } from "@/components/Mark";
 import { Arcade, ArrowRows, GoldRows, Photo, Tear, delay } from "@/components/Home";
 import { CourseCarousel } from "@/components/CourseCarousel";
+import { HeroAdmissionForm } from "@/components/LeadForms";
+import { MeetTeacher } from "@/components/Founder";
 import { CtaSection, FaqList, Heading, howSteps } from "@/components/Sections";
 import { Testimonials } from "@/components/Sections";
 import { Button, Container, Eyebrow } from "@/components/ui";
@@ -64,7 +65,7 @@ const trust = [
 
 export default function Home() {
   const items = courses.map((c) => ({
-    slug: c.slug, path: c.path, title: c.title, glyph: c.glyph,
+    slug: c.slug, path: c.path, title: c.title, glyph: c.glyph, level: c.level, short: c.short,
     image: findImage(`courses/${c.slug}`), alt: courseAlt[c.slug] ?? c.title,
   }));
 
@@ -72,54 +73,54 @@ export default function Home() {
     <>
       <JsonLd data={faqSchema(faqs)} />
 
-      {/* 1. Hero */}
-      <section className="relative bg-ivory">
-        <div className="absolute inset-x-0 top-0 h-[34rem] overflow-hidden opacity-[0.16] [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
+      {/* 1. Hero: green and gold, with the working admission form */}
+      <section className="relative overflow-hidden bg-forest text-ivory">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_35%,rgba(232,185,58,0.38),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(15,122,74,0.45),transparent_55%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-full overflow-hidden opacity-[0.12]" aria-hidden="true">
           <Arcade />
         </div>
-        <Container className="relative pb-40 pt-14 text-center md:pt-20">
-          <p className="rise mx-auto inline-flex max-w-full items-center gap-2 rounded-full bg-emerald-deep px-5 py-2 text-[0.8rem] font-medium text-ivory" style={delay(0)}>
-            <Mark className="h-3.5 w-3.5 shrink-0 text-gold" />
-            In the Name of Allah, the Most Gracious, the Most Merciful
-          </p>
-          <p className="rise mt-9 font-serif text-xl italic text-gold-dark" style={delay(1)}>Welcome to Fatima Ul Zehra Quran Academy</p>
-          <h1 className="rise mx-auto mt-3 max-w-4xl text-[clamp(2.5rem,6.2vw,4.9rem)] font-normal leading-[1.04] text-emerald-deep" style={delay(2)}>
-            Learn the Holy Quran <em className="text-gold-dark">with Confidence,</em> One Lesson at a Time.
-          </h1>
-          <p className="rise mx-auto mt-7 max-w-2xl text-lg text-ink-soft" style={delay(3)}>
-            Personalized online Quran classes for children, sisters, and adults across the USA. Learn Quran reading, Tajweed, pronunciation, and memorization through structured one-to-one lessons from the comfort of your home.
-          </p>
-          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={delay(4)}>
-            <Button href="/contact-us#enquiry" variant="lime">{cta.trialLong}</Button>
-            <Button href="/quran-courses" variant="outline">{cta.courses}</Button>
+        <svg viewBox="0 0 400 260" aria-hidden="true" focusable="false" className="pointer-events-none absolute -right-10 top-16 hidden w-[44rem] max-w-[60%] opacity-25 lg:block">
+          <defs>
+            <linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f3dc93" /><stop offset="1" stopColor="#b98a2e" /></linearGradient>
+          </defs>
+          <path d="M20 150c70-34 130-30 180 8 50-38 110-42 180-8v70c-70-30-130-26-180 12-50-38-110-42-180-12z" fill="url(#bk)" opacity=".5" />
+          <path d="M20 150c70-34 130-30 180 8 50-38 110-42 180-8" fill="none" stroke="#f3dc93" strokeWidth="3" />
+          <path d="M200 158v74" stroke="#f3dc93" strokeWidth="3" />
+          <path d="M50 170c50-18 95-14 135 8M50 188c50-18 95-14 135 8M350 170c-50-18-95-14-135 8M350 188c-50-18-95-14-135 8" fill="none" stroke="#f3dc93" strokeWidth="1.6" opacity=".7" />
+        </svg>
+        <Container className="relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+          <div>
+            <p className="rise inline-flex max-w-full items-center gap-2 rounded-full border border-gold/40 px-5 py-2 text-[0.8rem] font-medium text-gold" style={delay(0)}>
+              <Mark className="h-3.5 w-3.5 shrink-0" />
+              In the Name of Allah, the Most Gracious, the Most Merciful
+            </p>
+            <h1 className="rise mt-7 text-[clamp(2.8rem,7vw,5.2rem)] font-extrabold leading-[1.02] text-white [font-family:var(--font-body)]" style={delay(1)}>
+              Learn Quran <br className="hidden sm:block" />with us
+            </h1>
+            <p className="rise mt-6 max-w-xl text-xl font-semibold text-ivory/95" style={delay(2)}>
+              {site.name} offers one-to-one live online Quran classes for children, sisters and adults around the world.
+            </p>
+            <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={delay(3)}>
+              <Button href="/admission" variant="lime" className="!min-h-14 !px-9 !text-lg">{cta.admission}</Button>
+              <Button href="/contact-us" variant="outlineLight" className="!min-h-14 !px-9 !text-lg">Contact</Button>
+            </div>
+          </div>
+          <div className="rise flex lg:justify-end" style={delay(4)}>
+            <HeroAdmissionForm />
           </div>
         </Container>
-
-        {/* Ayah strip with quick enquiry, overlapping the next section */}
-        <div className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2">
-          <Container>
-            <div className="overflow-hidden rounded-xl shadow-[0_24px_50px_-24px_rgba(11,41,30,0.6)]">
-              <p className="bg-leaf px-5 py-3 text-center text-[0.95rem] text-ivory">
-                &ldquo;Recite in the name of your Lord who created.&rdquo; <span className="text-[#f0dc9f]">(Quran 96:1)</span>
-              </p>
-              <form action="/contact-us#enquiry" method="get" className="flex flex-col gap-3 bg-white p-4 sm:flex-row sm:items-center">
-                <label htmlFor="quick-course" className="shrink-0 font-semibold text-emerald-deep">Quick enquiry</label>
-                <select id="quick-course" name="course" defaultValue="" className="min-h-12 flex-1 rounded-lg border border-emerald-deep/25 bg-ivory px-4 text-base">
-                  <option value="" disabled>Choose a course</option>
-                  {courses.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
-                </select>
-                <button type="submit" className="min-h-12 rounded-lg bg-brass px-6 font-semibold text-forest transition-colors hover:bg-[#d3b46f]">{site.freeTrial ? "Book Free Trial" : "Enquire"}</button>
-              </form>
-            </div>
+        <div className="relative border-t border-gold/25 bg-emerald-deep/90">
+          <Container className="flex flex-col items-center justify-between gap-2 py-5 text-lg font-semibold text-gold sm:flex-row">
+            <span>{whatsappLink() ? <a href={whatsappLink()!} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp: {site.phone.replace(/^\+92 /, "0").replace(/\s/g, "")}<span className="sr-only"> (opens in a new tab)</span></a> : site.phone}</span>
+            <span>Founder: {site.contactName}</span>
           </Container>
         </div>
       </section>
 
       {/* 2. Quick facts + introduction */}
-      <section className="relative mt-24 overflow-hidden bg-ivory pt-12 md:mt-28">
+      <section className="relative overflow-hidden bg-ivory">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
           <div className="relative bg-forest px-5 py-16 text-ivory sm:px-10 lg:py-24 lg:pl-[max(2rem,calc((100vw-76rem)/2+2rem))] lg:pr-14">
-            <Lattice className="opacity-[0.06]" />
             <div className="relative">
               <h2 className="text-4xl font-normal">At a glance</h2>
               <p className="mt-1 font-serif italic text-gold">Everything in one place</p>
@@ -134,7 +135,6 @@ export default function Home() {
             </div>
           </div>
           <div className="relative px-5 py-16 sm:px-10 lg:py-24 lg:pl-20 lg:pr-[max(2rem,calc((100vw-76rem)/2+2rem))]">
-            <Lattice className="opacity-[0.07]" tone="#7a6a2f" />
             <div className="relative">
               <Eyebrow>WELCOME TO FATIMA UL ZEHRA QURAN ACADEMY</Eyebrow>
               <h2 className="text-[clamp(2rem,4.2vw,3.2rem)] font-normal leading-[1.1] text-emerald-deep">
@@ -229,7 +229,6 @@ export default function Home() {
 
       {/* 5. Courses carousel */}
       <section id="courses" className="relative bg-emerald-deep py-20 text-ivory md:py-28">
-        <Lattice className="opacity-[0.06]" />
         <Tear top className="text-forest" />
         <Container className="relative">
           <div className="mb-10 max-w-3xl">
@@ -259,6 +258,9 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* 6b. Meet the teacher (middle of the page) */}
+      <MeetTeacher />
 
       {/* 7. Meet the academy */}
       <section className="bg-[#fdfcf8] py-20 md:py-28">

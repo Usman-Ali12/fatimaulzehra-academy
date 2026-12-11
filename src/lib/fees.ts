@@ -1,76 +1,32 @@
 /*
-  Monthly fees for one-to-one live classes. Figures supplied by the academy.
-  USD applies to students outside the UK; GBP applies to students in the UK.
+  Monthly fees for one-to-one live classes, by country. Supplied by the academy (fee structure, Dec 2026).
+  All fees are monthly. Edit the numbers here; the Fees page updates automatically.
 */
-export type FeePlan = {
-  name: string;
-  perWeek: string;
-  classes: number;
-  duration: string;
-  price: number;
-  popular?: boolean;
+export type FeeRow = {
+  country: string;
+  currency: string;
+  /** Monthly fee for 3, 5 and 6 classes per week. */
+  fees: [string, string, string];
 };
 
-export type FeeGroup = { title: string; plans: FeePlan[] };
+export const feeColumns = ["3 Classes / Week", "5 Classes / Week", "6 Classes / Week"] as const;
+/** Index of the column highlighted as best value. */
+export const bestValueColumn = 1;
 
-export type FeeTable = {
-  id: "usd" | "gbp";
-  label: string;
-  symbol: string;
-  groups: FeeGroup[];
-};
-
-export const feeTables: FeeTable[] = [
-  {
-    id: "usd",
-    label: "USA, Canada and rest of the world",
-    symbol: "$",
-    groups: [
-      {
-        title: "Noorani Qaida and Nazra",
-        plans: [
-          { name: "Starter Plan", perWeek: "2 days / week", classes: 8, duration: "30 minutes", price: 35 },
-          { name: "Standard Plan", perWeek: "3 days / week", classes: 12, duration: "30 minutes", price: 45, popular: true },
-          { name: "Regular Plan", perWeek: "5 days / week", classes: 20, duration: "30 minutes", price: 60 },
-        ],
-      },
-      {
-        title: "Hifz-ul-Quran",
-        plans: [
-          { name: "Part-Time Hifz (Short Surahs)", perWeek: "3 days / week", classes: 12, duration: "45 minutes", price: 65 },
-          { name: "Full-Time Hifz (Standard)", perWeek: "5 days / week", classes: 20, duration: "45 minutes", price: 85 },
-          { name: "Intensive Hifz (Fast Track)", perWeek: "5 days / week", classes: 20, duration: "60 minutes", price: 105 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "gbp",
-    label: "United Kingdom",
-    symbol: "£",
-    groups: [
-      {
-        title: "Noorani Qaida and Nazra",
-        plans: [
-          { name: "Noorani Qaida (Starter)", perWeek: "2 days / week", classes: 8, duration: "30 minutes", price: 40 },
-          { name: "Noorani Qaida / Nazra (Popular)", perWeek: "3 days / week", classes: 12, duration: "30 minutes", price: 50, popular: true },
-          { name: "Noorani Qaida / Nazra (Regular)", perWeek: "5 days / week", classes: 20, duration: "30 minutes", price: 65 },
-        ],
-      },
-      {
-        title: "Hifz-ul-Quran",
-        plans: [
-          { name: "Hifz-ul-Quran (Part-Time)", perWeek: "3 days / week", classes: 12, duration: "45 minutes", price: 70 },
-          { name: "Hifz-ul-Quran (Full-Time)", perWeek: "5 days / week", classes: 20, duration: "45 to 60 minutes", price: 90 },
-        ],
-      },
-    ],
-  },
+export const feeRows: FeeRow[] = [
+  { country: "Saudi Arabia", currency: "SAR", fees: ["SAR 130", "SAR 190", "SAR 225"] },
+  { country: "UAE", currency: "AED", fees: ["AED 130", "AED 185", "AED 220"] },
+  { country: "United States", currency: "USD", fees: ["$35", "$50", "$60"] },
+  { country: "Canada", currency: "CAD", fees: ["CA$45", "CA$65", "CA$78"] },
+  { country: "United Kingdom", currency: "GBP", fees: ["£28", "£40", "£48"] },
+  { country: "Germany", currency: "EUR", fees: ["€32", "€46", "€55"] },
+  { country: "Pakistan", currency: "PKR", fees: ["Rs. 1,000", "Rs. 1,500", "Rs. 1,800"] },
+  { country: "Australia", currency: "AUD", fees: ["A$48", "A$68", "A$82"] },
 ];
 
 export const feePerks: { title: string; text: string }[] = [
   { title: "Free trial class", text: "Evaluate our teaching style before paying any fee." },
-  { title: "20% sibling discount", text: "For the 2nd and 3rd child from the same family." },
+  { title: "Family discounts", text: "Special rates for siblings and multiple students. Contact us on WhatsApp." },
   { title: "Flexible timings", text: "Reschedule missed classes easily." },
   { title: "No long-term contracts", text: "Simple monthly plans, one-to-one live classes." },
 ];

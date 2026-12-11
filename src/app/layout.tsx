@@ -6,6 +6,10 @@ import { Footer } from "@/components/Footer";
 import { StickyCta } from "@/components/StickyCta";
 import { Analytics } from "@/components/Analytics";
 import { Loader } from "@/components/Loader";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { LeadPopup } from "@/components/LeadForms";
+import { MetaPixel } from "@/components/MetaPixel";
+import { CopyGuard } from "@/components/CopyGuard";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -47,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b3b38",
+  themeColor: "#0b4a2f",
   width: "device-width",
   initialScale: 1,
 };
@@ -62,7 +66,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <StickyCta />
+        <WhatsAppFloat />
+        <LeadPopup />
+        <CopyGuard />
         <Analytics />
+        <MetaPixel />
       </body>
     </html>
   );

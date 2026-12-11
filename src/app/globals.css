@@ -2,14 +2,14 @@
 
 /* Brand palette from the client brief */
 @theme {
-  --color-emerald-deep: #0b3b38;
-  --color-forest: #062826;
+  --color-emerald-deep: #0b4a2f;
+  --color-forest: #06301f;
   --color-ivory: #f3f0e8;
-  --color-gold: #d8c18a;
+  --color-gold: #e3c775;
   --color-gold-dark: #7a6a2f;
   --color-lime: #d3f329;
-  --color-leaf: #0a6144;
-  --color-brass: #c6a258;
+  --color-leaf: #0f7a4a;
+  --color-brass: #e8b93a;
   --color-charcoal: #20251f;
   --color-ink-soft: #4a5348;
 }
@@ -24,6 +24,22 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Discourage casual copying of page text; form fields stay selectable */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  img {
+    -webkit-user-drag: none;
   }
 
   body {

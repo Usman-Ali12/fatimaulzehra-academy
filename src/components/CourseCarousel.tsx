@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { Lattice } from "./Lattice";
 
-export type CarouselItem = { slug: string; path: string; title: string; glyph: string; image: string | null; alt: string };
+export type CarouselItem = { slug: string; path: string; title: string; glyph: string; level: string; short: string; image: string | null; alt: string };
 
 export function CourseCarousel({ items }: { items: CarouselItem[] }) {
   const track = useRef<HTMLUListElement>(null);
@@ -21,21 +20,22 @@ export function CourseCarousel({ items }: { items: CarouselItem[] }) {
       <ul ref={track} className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scroll-padding-inline:1.25rem] sm:[scroll-padding-inline:2rem] [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden" aria-label="Quran courses">
         {items.map((c) => (
           <li key={c.slug} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31%]">
-            <Link href={c.path} className="group block overflow-hidden rounded-xl border border-gold/30 bg-forest">
-              <div className="relative aspect-[4/3] overflow-hidden bg-emerald-deep">
-                {c.image ? (
-                  <Image src={c.image} alt={c.alt} fill sizes="(min-width:1024px) 30vw, 80vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                ) : (
-                  <>
-                    <Lattice className="opacity-[0.1]" />
-                    <p dir="rtl" lang="ar" aria-hidden="true" className="absolute inset-0 grid place-items-center font-arabic text-[4rem] text-gold">{c.glyph}</p>
-                  </>
-                )}
-              </div>
-              <div className="flex items-center justify-between gap-3 bg-brass px-4 py-3 text-forest">
-                <span className="font-semibold">{c.title}</span>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest text-brass" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 11L11 3M5 3h6v6" /></svg>
+            <Link href={c.path} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-gold/40 bg-gradient-to-br from-emerald-deep to-forest">
+              {c.image ? (
+                <>
+                  <Image src={c.image} alt={c.alt} fill sizes="(min-width:1024px) 30vw, 80vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/55 to-transparent" aria-hidden="true" />
+                </>
+              ) : (
+                <p dir="rtl" lang="ar" aria-hidden="true" className="absolute inset-x-0 top-8 text-center font-arabic text-[4.2rem] leading-[1.5] text-gold/90">{c.glyph}</p>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-gold">{c.level}</p>
+                <h3 className="mt-1 font-serif text-[1.6rem] font-medium leading-tight text-white">{c.title}</h3>
+                <p className="mt-2 line-clamp-3 text-[0.95rem] text-ivory/85">{c.short}</p>
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-gold">
+                  Explore course
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" /></svg>
                 </span>
               </div>
             </Link>

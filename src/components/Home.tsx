@@ -35,7 +35,7 @@ export function Arcade({ className = "" }: { className?: string }) {
   const arches = Array.from({ length: 6 }, (_, i) => i * 240);
   return (
     <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}>
-      <g fill="none" stroke="#0b3b38" strokeWidth="1.5">
+      <g fill="none" stroke="#0b4a2f" strokeWidth="1.5">
         {arches.map((x) => (
           <g key={x}>
             <path d={`M${x + 8} 360V170C${x + 8} 90 ${x + 98} 46 ${x + 120} 0C${x + 142} 46 ${x + 232} 90 ${x + 232} 170V360`} />

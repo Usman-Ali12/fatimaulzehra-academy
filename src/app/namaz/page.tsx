@@ -34,7 +34,7 @@ const steps = [
   { title: "Ruku", text: "Bow with a straight back and say Subhana Rabbiyal Azeem three times.", color: "#b8892d" },
   { title: "Qawmah", text: "Stand upright and say Sami Allahu liman hamidah, Rabbana lakal hamd.", color: "#7a4a9a" },
   { title: "Sujood", text: "Two prostrations, with a short sitting between them. Say Subhana Rabbiyal Ala three times in each.", color: "#b8412d" },
-  { title: "Qadah and Salam", text: "Sit for Tashahhud, Durood and Dua, then turn the head right and left saying the Salam.", color: "#0b3b38" },
+  { title: "Qadah and Salam", text: "Sit for Tashahhud, Durood and Dua, then turn the head right and left saying the Salam.", color: "#0b4a2f" },
 ];
 
 export default function Namaz() {

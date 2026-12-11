@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mark } from "./Mark";
+import { LogoMark } from "./Logo";
 
 const MIN_VISIBLE_MS = 1200; // shortest time the loader stays up, so it never flashes
 const FADE_MS = 600;
@@ -58,7 +58,7 @@ export function Loader() {
       style={{ transitionDuration: `${FADE_MS}ms` }}
     >
       <div className="mb-24 grid h-24 w-24 place-items-center rounded-2xl bg-emerald-deep/80 ring-1 ring-gold/40">
-        <Mark className="loader-star h-14 w-14 text-gold" />
+        <LogoMark className="loader-star h-16 w-16" />
       </div>
       <div key={i} className="loader-phrase absolute inset-x-0 bottom-[18%] px-6 text-center">
         <p dir="rtl" lang="ar" className="font-arabic text-[clamp(1.8rem,5vw,2.8rem)] leading-[1.8] text-gold">{PHRASES[i].ar}</p>

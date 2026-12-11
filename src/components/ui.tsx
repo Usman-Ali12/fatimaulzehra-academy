@@ -5,7 +5,7 @@ import { whatsappLink } from "@/lib/site";
 type Variant = "lime" | "emerald" | "outline" | "outlineLight";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold leading-none transition-colors duration-200";
+  "inline-flex min-h-12 items-center whitespace-nowrap justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold leading-none transition-colors duration-200";
 const variants: Record<Variant, string> = {
   lime: "bg-brass text-forest hover:bg-[#d3b46f]",
   emerald: "bg-emerald-deep text-ivory hover:bg-forest",

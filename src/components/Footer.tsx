@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Mark } from "./Mark";
+import { Logo } from "./Logo";
 import { Container } from "./ui";
-import { Lattice } from "./Lattice";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const links = [
   { href: "/", label: "Home" },
@@ -10,22 +9,18 @@ const links = [
   { href: "/quran-courses", label: "Quran Courses" },
   { href: "/quran-learning", label: "Read the Quran" },
   { href: "/fees", label: "Fees" },
+  { href: "/admission", label: "Admission" },
   { href: "/contact-us", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-and-conditions", label: "Terms and Conditions" },
 ];
 
 export function Footer() {
-  const wa = whatsappLink();
   return (
     <footer className="relative overflow-hidden bg-forest text-ivory/85">
-      <Lattice className="opacity-[0.06]" />
       <Container className="relative grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3 text-gold">
-            <Mark className="h-9 w-9" />
-            <p className="font-serif text-2xl text-ivory">{site.name}</p>
-          </div>
+          <Logo />
           <p className="mt-4 max-w-sm">{site.tagline}</p>
         </div>
         <nav aria-label="Footer">
@@ -48,9 +43,6 @@ export function Footer() {
             )}
             {site.email && (
               <li><a className="hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a></li>
-            )}
-            {wa && (
-              <li><a className="hover:text-gold" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
             )}
             {site.social.map((s) => (
               <li key={s}><a className="hover:text-gold" href={s} rel="noopener noreferrer me" target="_blank">{new URL(s).hostname.replace("www.", "")}</a></li>

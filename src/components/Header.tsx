@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mark } from "./Mark";
+import { Logo } from "./Logo";
 import { Button } from "./ui";
-import { cta, nav, site, whatsappLink } from "@/lib/site";
+import { cta, nav, site } from "@/lib/site";
 import { courses } from "@/lib/courses";
 
 export function Header() {
@@ -24,45 +24,23 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-emerald-deep/10 bg-ivory/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-gold/30 bg-emerald-deep/95 text-ivory backdrop-blur">
       <a href="#main" className="skip">Skip to content</a>
-      <div className="hidden bg-forest text-[0.82rem] text-ivory/85 md:block">
-        <div className="mx-auto flex h-9 w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8">
-          <div className="flex items-center gap-5">
-            {site.phone && (
-              <a className="hover:text-gold" href={`tel:${site.phone.replace(/\s/g, "")}`}>Call {site.phone}</a>
-            )}
-            {site.email && <a className="hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a>}
-          </div>
-          <div className="flex items-center gap-5">
-            {whatsappLink() && (
-              <a className="hover:text-gold" href={whatsappLink()!} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            )}
-            <Link href="/contact-us#enquiry" className="font-semibold text-gold hover:text-ivory">{cta.trial}</Link>
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto flex h-[4.5rem] w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-[4.5rem] w-full max-w-[76rem] items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Mark className="h-8 w-8 shrink-0 text-emerald-deep" />
-          <span className="whitespace-nowrap font-serif text-[1.1rem] font-medium leading-[1.05] text-emerald-deep">
-            Fatima Ul Zehra
-            <span className="block text-[0.72rem] font-sans font-semibold uppercase tracking-[0.2em] text-gold-dark">
-              Quran Academy
-            </span>
-          </span>
+          <Logo compact />
           <span className="sr-only">{site.name} home</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 whitespace-nowrap xl:flex">
           {nav.map((n) => {
             const link = (
               <Link
                 key={n.href}
                 href={n.href}
                 aria-current={pathname === n.href ? "page" : undefined}
-                className={`text-[0.92rem] font-medium transition-colors hover:text-emerald-deep ${
-                  pathname === n.href ? "text-emerald-deep underline decoration-gold decoration-2 underline-offset-[10px]" : "text-ink-soft"
+                className={`text-[0.82rem] font-semibold uppercase tracking-wide transition-colors hover:text-gold ${
+                  pathname === n.href ? "text-gold underline decoration-gold decoration-2 underline-offset-[10px]" : "text-ivory/90"
                 }`}
               >
                 {n.label}
@@ -72,12 +50,12 @@ export function Header() {
             return (
               <div key={n.href} className="group relative">
                 {link}
-                <ul className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <li className="overflow-hidden rounded-xl border border-emerald-deep/10 bg-ivory py-2 shadow-lg">
+                <ul className="invisible absolute left-1/2 top-full z-50 w-64 text-left normal-case -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <li className="overflow-hidden rounded-xl border border-gold/30 bg-forest py-2 shadow-lg">
                     <ul>
                       {courses.map((c) => (
                         <li key={c.slug}>
-                          <Link href={c.path} className="block px-5 py-2 text-[0.92rem] text-ink-soft hover:bg-[#ebe8dc] hover:text-emerald-deep">
+                          <Link href={c.path} className="block px-5 py-2 text-[0.92rem] text-ivory/90 hover:bg-white/10 hover:text-gold">
                             {c.title}
                           </Link>
                         </li>
@@ -91,12 +69,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href="/contact-us#enquiry" variant="emerald" className="max-md:!hidden !min-h-11 !px-5">
-            {cta.trial}
+          <Button href="/admission" variant="lime" className="max-md:!hidden !min-h-11 !px-5">
+            {cta.admission}
           </Button>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-emerald-deep/25 text-emerald-deep lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-gold xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -110,7 +88,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-[4.5rem] z-40 h-[calc(100dvh-4.5rem)] overflow-y-auto bg-forest px-5 pb-10 pt-6 text-ivory lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 top-[4.5rem] z-40 h-[calc(100dvh-4.5rem)] overflow-y-auto bg-forest px-5 pb-10 pt-6 text-ivory xl:hidden">
           <nav aria-label="Mobile">
             <ul>
               {nav.map((n) => (
@@ -138,8 +116,8 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <Button href="/contact-us#enquiry" variant="lime" className="mt-8 w-full" onClick={() => setOpen(false)}>
-            {cta.trial}
+          <Button href="/admission" variant="lime" className="mt-8 w-full" onClick={() => setOpen(false)}>
+            {cta.admission}
           </Button>
         </div>
       )}
