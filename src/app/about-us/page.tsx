@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { CtaSection, Heading, PageHeader, Section } from "@/components/Sections";
 import { Benefits } from "@/components/Sections";
 import { FounderProfile } from "@/components/Founder";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { founderSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Fatima Ul Zehra Quran Academy",
@@ -32,6 +33,7 @@ export default function About() {
           </div>
         </div>
       </Section>
+      <JsonLd data={founderSchema()} />
       <FounderProfile />
       <Section tone="emerald">
         <Heading eyebrow="WHAT YOU CAN EXPECT" dark>What <em className="text-gold">guides our lessons</em></Heading>

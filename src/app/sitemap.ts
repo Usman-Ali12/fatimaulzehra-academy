@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { countries } from "@/lib/countries";
 import { courses } from "@/lib/courses";
 import { getPosts } from "@/lib/journal";
 import { absoluteUrl, site } from "@/lib/site";
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...fixed.map(([path, priority]) => ({ url: absoluteUrl(path), lastModified: updated, priority })),
+    ...countries.map((c) => ({ url: absoluteUrl(`/online-quran-classes/${c.slug}`), lastModified: updated, priority: 0.8 })),
     ...courses.map((c) => ({ url: absoluteUrl(c.path), lastModified: updated, priority: 0.8 })),
     ...getPosts().map((p) => ({
       url: absoluteUrl(`/journal/${p.slug}`),

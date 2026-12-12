@@ -3,6 +3,7 @@ import { absoluteUrl, site } from "./site";
 import type { Course } from "./courses";
 import type { Faq } from "./faqs";
 import type { Post } from "./journal";
+import { countries } from "./countries";
 
 type PageMeta = {
   title: string;
@@ -54,13 +55,30 @@ export function organizationSchema() {
     "@id": orgId,
     name: site.name,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/logo.svg"),
+    logo: { "@type": "ImageObject", url: absoluteUrl("/logo-512.png"), width: 512, height: 512 },
+    image: absoluteUrl("/logo-512.png"),
+    founder: { "@id": absoluteUrl("/#founder") },
+    slogan: "One-to-one online Quran classes with a female teacher",
+    availableLanguage: ["English", "Urdu"],
     description: site.description,
     ...(site.email ? { email: site.email } : {}),
     ...(site.phone ? { telephone: site.phone.replace(/\s/g, "") } : {}),
-    areaServed: { "@type": "Country", name: "United States" },
+    areaServed: countries.map((c) => ({ "@type": "Country", name: c.name })),
     knowsAbout: ["Quran recitation", "Tajweed", "Noorani Qaida", "Quran memorization", "Nazra"],
     ...(site.social.length ? { sameAs: [...site.social] } : {}),
+  };
+}
+
+export function founderSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": absoluteUrl("/#founder"),
+    name: site.contactName,
+    jobTitle: "Founder and Principal, Female Quran Instructor",
+    worksFor: { "@id": orgId },
+    knowsAbout: ["Tajweed", "Noorani Qaida", "Hifz", "Quran recitation"],
+    url: absoluteUrl("/about-us#founder"),
   };
 }
 

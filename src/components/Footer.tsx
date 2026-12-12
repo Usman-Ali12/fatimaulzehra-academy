@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { countries } from "@/lib/countries";
 import { Container } from "./ui";
 import { site } from "@/lib/site";
 
@@ -49,6 +50,14 @@ export function Footer() {
             ))}
           </ul>
         </div>
+      </Container>
+      <Container className="relative pb-10">
+        <h2 className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-gold">Online Quran classes by country</h2>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          {countries.map((c) => (
+            <li key={c.slug}><Link className="hover:text-gold" href={`/online-quran-classes/${c.slug}`}>Quran classes {c.short}</Link></li>
+          ))}
+        </ul>
       </Container>
       <div className="relative border-t border-gold/20 py-5 text-center text-sm text-ivory/60">
         &copy; {new Date(site.updated).getUTCFullYear()} {site.name}. All rights reserved.

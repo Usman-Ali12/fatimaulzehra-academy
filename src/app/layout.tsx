@@ -39,6 +39,7 @@ const arabic = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
   title: {
     default: "Online Quran Classes USA for Kids & Adults | Fatima Ul Zehra",
     template: `%s | ${site.shortName}`,
