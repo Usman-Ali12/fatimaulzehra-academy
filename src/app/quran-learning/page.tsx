@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Lattice } from "@/components/Lattice";
+import Image from "next/image";
+import Link from "next/link";
 import { CtaSection, PageHeader, Section } from "@/components/Sections";
+import { cardPhoto } from "@/lib/cardPhotos";
 import { getParas } from "@/lib/paras";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,6 +12,15 @@ export const metadata: Metadata = pageMetadata({
     "Read the Holy Quran online, para by para (juz 1 to 30), with a PDF for each para. Free reading practice from Fatima Ul Zehra Quran Academy.",
   path: "/quran-learning",
 });
+
+const books = [
+  { title: "Noorani Qaida", text: "The first book for every beginner: Arabic letters, joining and short vowels, step by step.", href: "/quran/noorani-qaida.pdf" },
+  { title: "Madani Qaida", text: "A complete primary Qaida for reciting the Holy Quran from the correct origins (makharij), with lessons and practice.", href: "/quran/madani-qaida.pdf" },
+  { title: "99 Names of Allah", text: "Arabic, transliteration and meaning in English and Urdu, with a PDF to download.", href: "/99-names-of-allah" },
+  { title: "6 Kalma", text: "The six Kalimas with Arabic text, for children to read and memorise.", href: "/quran/six-kalimas.pdf" },
+  { title: "Masnoon Duas", text: "Everyday duas from the Sunnah, one card at a time.", href: "/quran/masnoon-duas.pdf" },
+  { title: "Namaz Guide", text: "Colour-coded rakat guide and 16 pictures that show each posture of the prayer.", href: "/namaz" },
+];
 
 export default function QuranLearning() {
   const paras = getParas();
@@ -35,7 +46,8 @@ export default function QuranLearning() {
             <li key={p.n} className="overflow-hidden rounded-xl bg-[#ebe8dc]">
               <div className="p-3.5">
                 <div className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-lg bg-emerald-deep">
-                  <Lattice className="opacity-[0.1]" />
+                  <Image src={cardPhoto(p.n).src} alt="" fill sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 100vw" className="object-cover" />
+                  <div className="absolute inset-0 bg-forest/65" aria-hidden="true" />
                   <div className="relative text-center" aria-hidden="true">
                     <p className="font-serif text-6xl leading-none text-gold">{p.n}</p>
                     <p className="mt-2 text-xs font-semibold uppercase tracking-[0.3em] text-ivory/70">Para</p>
@@ -60,6 +72,33 @@ export default function QuranLearning() {
                   <span className="mt-5 inline-flex min-h-11 items-center rounded-md bg-forest/10 px-5 font-semibold text-ink-soft">
                     PDF coming soon<span className="sr-only"> for Para {p.n}</span>
                   </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section>
+        <h2 className="font-serif text-2xl text-forest md:text-3xl">More books to read and learn</h2>
+        <p className="mt-1 text-sm text-ink-soft">Start with the Qaida, then move on to the paras above.</p>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {books.map((b, i) => (
+            <li key={b.title} className="overflow-hidden rounded-xl border border-emerald-deep/15 bg-[#fdfcf8]">
+              <div className="relative aspect-[16/9] bg-emerald-deep">
+                <Image src={cardPhoto(i).src} alt={cardPhoto(i).alt} fill sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/85 to-forest/20" aria-hidden="true" />
+                <p className="absolute inset-x-0 bottom-3 px-5 font-serif text-2xl text-white">{b.title}</p>
+              </div>
+              <div className="p-5">
+                <p className="text-ink-soft">{b.text}</p>
+                {b.href.endsWith(".pdf") ? (
+                  <a href={b.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brass px-5 font-semibold text-forest hover:bg-[#d3b46f]">
+                    Open the PDF<span className="sr-only"> for {b.title} (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link href={b.href} className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brass px-5 font-semibold text-forest hover:bg-[#d3b46f]">
+                    Read online<span className="sr-only">: {b.title}</span>
+                  </Link>
                 )}
               </div>
             </li>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { cardPhoto } from "@/lib/cardPhotos";
 
 export type CarouselItem = { slug: string; path: string; title: string; glyph: string; level: string; short: string; image: string | null; alt: string };
 
@@ -27,7 +28,11 @@ export function CourseCarousel({ items }: { items: CarouselItem[] }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/55 to-transparent" aria-hidden="true" />
                 </>
               ) : (
-                <p dir="rtl" lang="ar" aria-hidden="true" className="absolute inset-x-0 top-8 text-center font-arabic text-[4.2rem] leading-[1.5] text-gold/90">{c.glyph}</p>
+                <>
+                  <Image src={cardPhoto(c.slug).src} alt="" fill sizes="(min-width:1024px) 30vw, 80vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/60 to-forest/25" aria-hidden="true" />
+                  <p dir="rtl" lang="ar" aria-hidden="true" className="absolute inset-x-0 top-8 text-center font-arabic text-[4.2rem] leading-[1.5] text-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">{c.glyph}</p>
+                </>
               )}
               <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
                 <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-gold">{c.level}</p>

@@ -1,5 +1,5 @@
 /** Original line icons for the "More to Learn" circles. Drawn for this site, no third-party artwork. */
-export type IconName = "quran" | "qaida" | "kalma" | "duas" | "namaz" | "tafseer" | "questions";
+export type IconName = "quran" | "qaida" | "kalma" | "duas" | "namaz" | "tafseer" | "questions" | "madani" | "names";
 
 export function ResourceIcon({ name, className = "" }: { name: IconName; className?: string }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;

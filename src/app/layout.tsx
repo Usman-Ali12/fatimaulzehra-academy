@@ -37,6 +37,13 @@ const arabic = localFont({
   display: "swap",
 });
 
+const urdu = localFont({
+  src: "./fonts/noto-nastaliq-urdu-arabic-400-normal.woff2",
+  weight: "400",
+  variable: "--font-urdu-face",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
@@ -59,7 +66,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-US" data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable} ${arabic.variable}`}>
+    <html lang="en-US" data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable} ${arabic.variable} ${urdu.variable}`}>
       <body>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Loader />

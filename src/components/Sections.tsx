@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { courseAlt, findImage } from "@/lib/images";
+import { cardPhoto } from "@/lib/cardPhotos";
 import type { ReactNode } from "react";
 import { Lattice } from "./Lattice";
 import { Mark } from "./Mark";
@@ -106,7 +107,9 @@ export function CourseCard({ course }: { course: Course }) {
           </div>
         ) : (
           <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-gradient-to-br from-emerald-deep to-forest">
-            <p dir="rtl" lang="ar" aria-hidden="true" className="relative font-arabic text-[4rem] leading-[1.6] text-gold">{course.glyph}</p>
+            <Image src={cardPhoto(course.slug).src} alt="" fill sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/45 to-forest/30" aria-hidden="true" />
+            <p dir="rtl" lang="ar" aria-hidden="true" className="relative font-arabic text-[4rem] leading-[1.6] text-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">{course.glyph}</p>
             <span className="absolute left-4 top-3 rounded-full bg-forest/60 px-3 py-1 font-serif text-base italic text-ivory">{course.number}</span>
           </div>
         );
