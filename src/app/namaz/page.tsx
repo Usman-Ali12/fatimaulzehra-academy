@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CtaSection, PageHeader, Section } from "@/components/Sections";
 import { Container } from "@/components/ui";
 import { pageMetadata } from "@/lib/seo";
@@ -35,6 +36,25 @@ const steps = [
   { title: "Qawmah", text: "Stand upright and say Sami Allahu liman hamidah, Rabbana lakal hamd.", color: "#7a4a9a" },
   { title: "Sujood", text: "Two prostrations, with a short sitting between them. Say Subhana Rabbiyal Ala three times in each.", color: "#b8412d" },
   { title: "Qadah and Salam", text: "Sit for Tashahhud, Durood and Dua, then turn the head right and left saying the Salam.", color: "#0b4a2f" },
+];
+
+const pictures = [
+  "Takbeerat, Posture 1: raise the hands to the ears and say Allahu Akbar",
+  "Qiyam, Posture 2: fold the hands and recite Subhanakallahumma (Thana)",
+  "Qiyam: Audhu billahi and Bismillah before Surah Al-Fatiha",
+  "Surah Al-Fatiha with transliteration and English meaning",
+  "Surah Al-Ikhlas, or any other surah, with meaning",
+  "Ruku, Posture 3: bow down and say Subhana Rabbiyal Azeem",
+  "Qiyam, Posture 4: rise from Ruku saying Sami Allahu liman hamidah",
+  "Sajdah, Posture 5: prostrate and say Subhana Rabbiyal A'la",
+  "Tashahhud, Posture 6: sit between the two prostrations",
+  "Sajdah, Posture 7: the second prostration",
+  "Quood, Posture 8: sit and recite At-Tahiyyat",
+  "Quood: At-Tahiyyat with English meaning",
+  "Quood: Durood Ibrahim",
+  "Quood: the second form of Durood and Dua",
+  "Quood: Rabbij'alni and the Dua after Durood",
+  "Posture 9: Salam to the right and to the left",
 ];
 
 export default function Namaz() {
@@ -89,6 +109,24 @@ export default function Namaz() {
               <li key={s.title} className="rounded-xl border border-emerald-deep/15 bg-white/50 p-5" style={{ borderTop: `6px solid ${s.color}` }}>
                 <p className="font-semibold text-forest">{i + 1}. {s.title}</p>
                 <p className="mt-1 text-ink-soft">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <h2 id="namaz-pictures" className="mt-16 font-serif text-2xl text-forest md:text-3xl">Namaz step by step, with pictures</h2>
+          <p className="mt-1 text-sm text-ink-soft">Follow the postures in order. Each picture shows the position, the Arabic, the transliteration and the meaning.</p>
+          <ol className="mt-6 grid gap-5 md:grid-cols-2">
+            {pictures.map((alt, i) => (
+              <li key={i} className="overflow-hidden rounded-xl border border-emerald-deep/15 bg-white">
+                <Image
+                  src={`/namaz/step-${String(i + 1).padStart(2, "0")}.png`}
+                  alt={alt}
+                  width={800}
+                  height={540}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="h-auto w-full"
+                  loading={i < 2 ? "eager" : "lazy"}
+                />
               </li>
             ))}
           </ol>
