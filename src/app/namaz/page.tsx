@@ -5,9 +5,9 @@ import { Container } from "@/components/ui";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Learn Namaz: Colour-Coded Rakat Guide",
+  title: "Learn Namaz for Men and Women: Rakat Guide with Pictures",
   description:
-    "A colour-coded guide to the five daily prayers (Namaz): Fard, Sunnah, Witr and Nafl rakats for Fajr, Zuhr, Asr, Maghrib and Isha, from Fatima Ul Zehra Quran Academy.",
+    "A colour-coded guide to the five daily prayers (Namaz): Fard, Sunnah, Witr and Nafl rakats for Fajr, Zuhr, Asr, Maghrib and Isha, with step-by-step pictures for men and women, from Fatima Ul Zehra Quran Academy.",
   path: "/namaz",
 });
 
@@ -55,6 +55,23 @@ const pictures = [
   "Quood: the second form of Durood and Dua",
   "Quood: Rabbij'alni and the Dua after Durood",
   "Posture 9: Salam to the right and to the left",
+];
+
+const femalePictures = [
+  "Fig 1, Namaz for women: stand up, make niyyah and cover the satr",
+  "Fig 2, Takbeer-e-Tahreema for women: raise the hands to the shoulders and say Allahu Akbar",
+  "Fig 3, Qiyaam for women: hands over the chest, recite Thana",
+  "Qiyaam: Ta'awwuz and Tasmiyah, with Urdu and English meaning",
+  "Qiyaam: Surah Al-Fatiha with Urdu and English meaning",
+  "Qiyaam: Surah Al-Ikhlas, or any other surah",
+  "Fig 4, Ruku for women: how to bow and say Subhana Rabbiyal Azeem",
+  "Fig 5, Qaumah for women: rise from Ruku saying Tasmee and Tahmeed",
+  "Fig 6, Sajdah for women: how to prostrate and say Subhana Rabbiyal A'la",
+  "Fig 7, Tashahhud for women: sitting between the two prostrations",
+  "Quood for women: sitting for At-Tahiyyat",
+  "At-Tashahhud: raising the finger, then Durood Ibrahim",
+  "Durood Ibrahim and the dua before Salaam",
+  "Fig 8, Salaam for women: turn the face to the right and left",
 ];
 
 export default function Namaz() {
@@ -113,7 +130,8 @@ export default function Namaz() {
             ))}
           </ol>
 
-          <h2 id="namaz-pictures" className="mt-16 font-serif text-2xl text-forest md:text-3xl">Namaz step by step, with pictures</h2>
+          <h2 id="namaz-pictures" className="mt-16 font-serif text-2xl text-forest md:text-3xl">Namaz for men, step by step, with pictures</h2>
+          <p className="mt-1 text-sm"><a href="#female-namaz" className="font-semibold text-emerald-deep underline">Jump to Namaz for women</a></p>
           <p className="mt-1 text-sm text-ink-soft">Follow the postures in order. Each picture shows the position, the Arabic, the transliteration and the meaning.</p>
           <ol className="mt-6 grid gap-5 md:grid-cols-2">
             {pictures.map((alt, i) => (
@@ -126,6 +144,24 @@ export default function Namaz() {
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="h-auto w-full"
                   loading={i < 2 ? "eager" : "lazy"}
+                />
+              </li>
+            ))}
+          </ol>
+
+          <h2 id="female-namaz" className="mt-16 font-serif text-2xl text-forest md:text-3xl">Namaz for women, step by step</h2>
+          <p className="mt-1 text-sm text-ink-soft">Postures and recitations for sisters. Each picture shows the position, the Arabic, and the meaning in Urdu and English.</p>
+          <ol className="mt-6 grid gap-5 md:grid-cols-2">
+            {femalePictures.map((alt, i) => (
+              <li key={i} className="overflow-hidden rounded-xl border border-emerald-deep/15 bg-white">
+                <Image
+                  src={`/namaz/female-${String(i + 1).padStart(2, "0")}.png`}
+                  alt={alt}
+                  width={614}
+                  height={480}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="h-auto w-full"
+                  loading="lazy"
                 />
               </li>
             ))}
