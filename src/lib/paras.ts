@@ -16,11 +16,11 @@ export type Para = { n: number; name: string; pdf: string | null };
  * A para is "available" when its PDF exists at public/quran/para-01.pdf ... para-30.pdf.
  * Add the file and the card switches on at the next build. No code changes needed.
  */
-export function getParas(): Para[] {
-  const dir = path.join(process.cwd(), "public", "quran");
+export function getParas(sub = ""): Para[] {
+  const dir = path.join(process.cwd(), "public", "quran", sub);
   return names.map((name, i) => {
     const n = i + 1;
     const file = `para-${String(n).padStart(2, "0")}.pdf`;
-    return { n, name, pdf: fs.existsSync(path.join(dir, file)) ? `/quran/${file}` : null };
+    return { n, name, pdf: fs.existsSync(path.join(dir, file)) ? `/quran/${sub ? sub + "/" : ""}${file}` : null };
   });
 }

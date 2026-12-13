@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/quran-learning", 0.7],
     ["/namaz", 0.6],
     ["/99-names-of-allah", 0.7],
+    ["/quran-translation", 0.7],
     ["/fees", 0.7],
     ["/admission", 0.8],
     ["/journal", 0.6],
