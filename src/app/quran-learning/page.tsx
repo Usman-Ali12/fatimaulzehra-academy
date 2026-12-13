@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 const books = [
   { title: "Noorani Qaida", text: "The first book for every beginner: Arabic letters, joining and short vowels, step by step.", href: "/quran/noorani-qaida.pdf" },
   { title: "Madani Qaida", text: "A complete primary Qaida for reciting the Holy Quran from the correct origins (makharij), with lessons and practice.", href: "/quran/madani-qaida.pdf" },
+  { title: "Madani Taleem", text: "Madani Nisab for Madani Qaida: a 51-page Urdu book of basic Islamic knowledge, beliefs, duas and manners for children.", href: "/quran/madani-taleem.pdf" },
   { title: "Quran with Urdu Translation", text: "Word-by-word Urdu translation under the Arabic text, para by para, so you understand what you recite.", href: "/quran-translation" },
   { title: "99 Names of Allah", text: "Arabic, transliteration and meaning in English and Urdu, with a PDF to download.", href: "/99-names-of-allah" },
   { title: "6 Kalma", text: "The six Kalimas with Arabic text, for children to read and memorise.", href: "/quran/six-kalimas.pdf" },
